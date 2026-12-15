@@ -7,3 +7,4 @@ piper_voices/*
 __pycache__/*
 *.zip
 testing.*
+SESSION_NOTES.md
