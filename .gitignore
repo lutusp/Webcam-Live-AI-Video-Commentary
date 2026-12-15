@@ -1,4 +1,4 @@
-*.jpg
+webcam_frame.jpg
 *.code-workspace
 .venv/
 piper_voices/*
