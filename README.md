@@ -32,8 +32,9 @@
             cd amy
             python3 -m piper.download_voices en_US-amy-medium
         ```
-    * This voice download is essential to voice synthesis.
+    * This one voice download is essential for voice synthesis.
     * There are many voices, many languages. The "amy" voice is a good first choice.
+    * See many more Piper voices [here](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US).
 * Launch the program:
 
      * Make sure the AI server is running.
