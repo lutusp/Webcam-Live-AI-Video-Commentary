@@ -8,7 +8,6 @@
     * An AI engine then generates a comment about the captured frame, with style and content based on a user-provided system prompt and query.
     * The AI engine's commentary is then spoken in real time.
     * Then the process repeats.
-* Here are requirements / installation instructions:
     * Must have an accessible AI engine compatible with the OpenAI protocol, either local or remote.
     * This requirement is most easily met by starting a local Ollama or llama server, but a remote server is also feasible.
       * For reasons of privacy, a local server is a better choice.
@@ -18,33 +17,23 @@
        * Creating a comment about a video frame is not very challenging, and fast response time is desirable.
     * The program relies on a live webcam for input (or processes test images for preliminary testing).
     * When the program runs, it tests for an active Ollama or llama.cpp server (ports 11434 or 9931) and automatically uses one it finds.
-    * For output voice synthesis, install the Piper voice synthesizer --
-        * From a shell session (Windows or Linux):
+* Installation / first run instructions:
+    * Make sure an AI server is running at port 11434 (Ollama) or 9931 (Llama-server).
+    * Make sure the system webcam is active.
+    * Create a directory for this application, any convenient name.
+    * Download this project's ZIP file, place it in the created directory.
+    * Open a terminal in that directory.
+    * Run these commands:
         ```
-            python3 -m venv .venv
-            .venv\Scripts\activate
-            pip install piper-tts
+        unzip Webcam-Live-AI-Video-Commentary-main.zip
+        cd Webcam-Live-AI-Video-Commentary-main
+        bash install_run.sh
         ```
-    * IMPORTANT: Install at least one Piper voice:
-        ```
-            cd piper_voices
-            mkdir amy
-            cd amy
-            python3 -m piper.download_voices en_US-amy-medium
-        ```
-    * This one voice download is essential for voice synthesis.
-    * There are many voices, many languages. The "amy" voice is a good first choice.
+    * On the first run, the install/run script will install required Python packages and one Piper voice (amy), then run the application.
+    * This application uses a Python virtual environment, so always use the install/run script to launch the application after installation is complete.
+    * Piper supports many voices, many languages. The "amy" voice is a good first choice.
     * See many more Piper voices [here](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US).
-* Launch the program:
-
-     * Make sure the AI server is running.
-     * Make sure the Webcam is active.
-     * Run the Python program:
-     ```
-        .venv\Scripts\activate
-        python3 webcam_processor.py
-     ```
-     * This program can use any of the installed Piper voices in the subdirectory "piper_voices" and defaults to the "amy" voice.
-     * As time passes, as voice synthesizers become more powerful and realistic, users may want to replace the Piper synthesizer.
-     * Depending on what the user enters for a system prompt and query string, this program can produce startling, and certainly entertaining, results.
+     * This program defaults to the "amy" voice, but can be configured to use any Piper voices that have been installed in the "piper_voices" subdirectory.
+     * As time passes, as voice synthesizers become more powerful and realistic, users may want to replace the Piper voice synthesizer.
+     * Depending on what the user enters for a system prompt and query string (located at the top of the Python program's main function), this program can produce startling, and certainly entertaining, results.
      

@@ -100,20 +100,22 @@ def process_image(server_url, model_id, system_prompt, query, full_path):
     sys.stdout.flush()
 
     # now for voice synthesis
-    # NOTE: must acquire at least one Piper voice ... like this:
-    # $ cd piper_voices
-    # $ mkdir amy
-    # $ cd amy
-    # $ python3 -m piper.download_voices en_US-amy-medium
+    # NOTE: the installer normally installs
+    # one default Piper voice (amy)
     # feel free to add other voices from the Piper website:
     # https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US
 
-    piper_voice = "amy"
+    piper_voice = "amy" # change to another installed voice
     voice_file_path = glob.glob(f"piper_voices/{piper_voice}/*.onnx")[0]
     subprocess.run(["piper", "-m", voice_file_path], input=reply, text=True)
 
 
 def main():
+    # user-configurable entries:
+    # use the smallest practical model
+    model_id = "ggml-org--gemma-4-E2B-it-GGUF"
+    system_prompt = "You are a helpful assistant."
+    query = "create a humorous description of this picture, in 10 or fewer words, and no emojis."
     host = "localhost"
     found = False
     # test for live ports : ollama (11434) or llama-server (9931)
@@ -122,17 +124,12 @@ def main():
             found = True
             break
     if not found:
-        print("Running server not found, quitting.")
+        print("Error: Running AI server not found, quitting.")
         quit()
     else:
         print(f"Located running server on port {port}.")
     server_url = f"http://{host}:{port}/v1"
-    print(f"server url: {server_url}")
-    # use the smallest practical model
-    model_id = "ggml-org--gemma-4-E2B-it-GGUF"
-
-    system_prompt = "You are a helpful assistant."
-    query = "create a humorous description of this picture, in 10 or fewer words, and no emojis."
+    # print(f"server url: {server_url}")
 
     # choose: camera_capture (True) or test images (False)
     camera_capture = True

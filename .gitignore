@@ -1,5 +1,6 @@
-webcam_frame.jpg
-Webcam_Live_AI_Video_Commentary.code-workspace
-.vscode/
+*.jpg
+*.code-workspace
+.venv/
 piper_voices/*
 !piper_voices/.gitkeep
+__pycache__/*
