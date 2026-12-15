@@ -25,6 +25,15 @@
             .venv\Scripts\activate
             pip install piper-tts
         ```
+    * IMPORTANT: Install at least one Piper voice:
+        ```
+            cd piper_voices
+            mkdir amy
+            cd amy
+            python3 -m piper.download_voices en_US-amy-medium
+        ```
+    * This voice download is essential to voice synthesis.
+    * There are many voices, many languages. The "amy" voice is a good first choice.
 * Launch the program:
 
      * Make sure the AI server is running.
@@ -34,7 +43,7 @@
         .venv\Scripts\activate
         python3 webcam_processor.py
      ```
-     * This program uses one of the provided Piper voices in the subdirectory "piper_voices" and defaults to the "amy" voice.
+     * This program can use any of the installed Piper voices in the subdirectory "piper_voices" and defaults to the "amy" voice.
      * As time passes, as voice synthesizers become more powerful and realistic, users may want to replace the Piper synthesizer.
      * Depending on what the user enters for a system prompt and query string, this program can produce startling, and certainly entertaining, results.
      

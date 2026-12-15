@@ -41,7 +41,6 @@ def image_to_data_uri(file_path):
 
 
 def get_AI_reply(server_url, model_id, system_prompt, query, image_uri=False):
-
     # if an image URI is present
     if image_uri:
         response = requests.post(
@@ -101,8 +100,14 @@ def process_image(server_url, model_id, system_prompt, query, full_path):
     sys.stdout.flush()
 
     # now for voice synthesis
-    # available Piper voices: amy
-    # add other voices from the Piper website
+    # NOTE: must acquire at least one Piper voice ... like this:
+    # $ cd piper_voices
+    # $ mkdir amy
+    # $ cd amy
+    # $ python3 -m piper.download_voices en_US-amy-medium
+    # feel free to add other voices from the Piper website:
+    # https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US
+
     piper_voice = "amy"
     voice_file_path = glob.glob(f"piper_voices/{piper_voice}/*.onnx")[0]
     subprocess.run(["piper", "-m", voice_file_path], input=reply, text=True)
