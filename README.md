@@ -4,11 +4,11 @@
 * The program captures frames from the system webcam, uses AI to analyze the frames, and narrates editorial comments in real time.
 * The user can edit the system prompt and query strings in the Python program to change what the AI engine says and how it says it.
 * In greater detail:
-    * The program grabs frames from the system webcam or any other accessible camera.
-    * An AI engine then generates a comment about the captured frame, with style and content based on a user-provided system prompt and query.
+    * The program grabs a frame from the system webcam or any other accessible camera.
+    * An AI engine then analyzes the frame and generates a comment about it, with style and content based on a user-provided system prompt and query (editable at the top of the Python main function).
     * The AI engine's commentary is then spoken in real time.
     * Then the process repeats.
-    * Must have an accessible AI engine compatible with the OpenAI protocol, either local or remote.
+    * This program must have an accessible AI engine compatible with the OpenAI protocol, either local or remote.
     * This requirement is most easily met by starting a local Ollama or llama server, but a remote server is also feasible.
       * For reasons of privacy, a local server is a better choice.
       * Remember that the webcam image is transmitted to the server.
@@ -17,10 +17,10 @@
        * Creating a comment about a video frame is not very challenging, and fast response time is desirable.
     * The program relies on a live webcam for input (or processes test images for preliminary testing).
     * When the program runs, it tests for an active Ollama or llama.cpp server (ports 11434 or 9931) and automatically uses one it finds.
-* Installation / first run instructions:
+* Installation / first run instructions (Linux):
     * Make sure an AI server is running at port 11434 (Ollama) or 9931 (Llama-server).
     * Make sure the system webcam is active.
-    * Create a directory for this application, any convenient name.
+    * Create a directory for this application, any convenient name and location.
     * Download this project's ZIP file, place it in the created directory.
     * Open a terminal in that directory.
     * Run these commands:
@@ -29,11 +29,10 @@
         cd Webcam-Live-AI-Video-Commentary-main
         bash install_run.sh
         ```
-    * On the first run, the install/run script will install required Python packages and one Piper voice (amy), then run the application.
-    * This application uses a Python virtual environment, so always use the install/run script to launch the application after installation is complete.
-    * Piper supports many voices, many languages. The "amy" voice is a good first choice.
-    * See many more Piper voices [here](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US).
-     * This program defaults to the "amy" voice, but can be configured to use any Piper voices that have been installed in the "piper_voices" subdirectory.
+    * On the first run, the install_run script will create a Python virtual environment, install required Python packages and one Piper voice (amy), then run the application.
+    * This application uses a Python virtual environment, so always use the install_run script to launch the application after installation is complete.
+    * This program defaults to the "amy" voice, but can be configured to use any Piper voices that have been installed in the "piper_voices" subdirectory.
+    * Piper supports many voices, many languages. The "amy" voice is a good first choice, but see many more Piper voices [here](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US).
      * As time passes, as voice synthesizers become more powerful and realistic, users may want to replace the Piper voice synthesizer.
-     * Depending on what the user enters for a system prompt and query string (located at the top of the Python program's main function), this program can produce startling, and certainly entertaining, results.
+     * Depending on what the user enters for a system prompt and query string (located at the top of the Python program's main function), this program can produce startling, and often entertaining, results.
      
