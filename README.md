@@ -17,20 +17,28 @@
        * Creating a comment about a video frame is not very challenging, and fast response time is desirable.
     * The program relies on a live webcam for input (or processes test images for preliminary testing).
     * When the program runs, it tests for an active Ollama or llama.cpp server (ports 11434 or 9931) and automatically uses one it finds.
-* Installation / first run instructions (Linux):
+* Installation / first run instructions:
     * Make sure an AI server is running at port 11434 (Ollama) or 9931 (Llama-server).
     * Make sure the system webcam is active.
     * Create a directory for this application, any convenient name and location.
     * Download this project's ZIP file, place it in the created directory.
-    * Open a terminal in that directory.
-    * Run these commands:
-        ```
-        unzip Webcam-Live-AI-Video-Commentary-main.zip
-        cd Webcam-Live-AI-Video-Commentary-main
-        bash install_run.sh
-        ```
-    * On the first run, the install_run script will create a Python virtual environment, install required Python packages and one Piper voice (amy), then run the application.
-    * This application uses a Python virtual environment, so always use the install_run script to launch the application after installation is complete.
+    * Extract the ZIP file in that directory.
+    * **Linux:**
+        * Open a terminal in the project directory.
+        * Run these commands:
+            ```
+            bash install_run.sh
+            ```
+    * **Windows 11:**
+        * Open PowerShell in the project directory (shift+right-click → "Open PowerShell window here", or type `powershell` in the Explorer address bar).
+        * Run this command:
+            ```
+            powershell -ExecutionPolicy Bypass -File .\install_run_win.ps1
+            ```
+        * The `-ExecutionPolicy Bypass` flag is required because Windows blocks unsigned scripts by default. This only affects this one invocation; it does not change your system's execution policy.
+    * On the first run, the install script will create a Python virtual environment, install required Python packages and one Piper voice (amy), then run the application.
+    * **Windows note:** The Windows installer also checks for Python and FFmpeg. If either is missing, it will offer to install them using `winget` (the Windows package manager). FFmpeg is needed because Piper uses `ffplay` to play audio; without it, the program will write audio to `output.wav` instead of speaking.
+    * This application uses a Python virtual environment, so always use the install script to launch the application after installation is complete.
     * This program defaults to the "amy" voice, but can be configured to use any Piper voices that have been installed in the "piper_voices" subdirectory.
     * Piper supports many voices, many languages. The "amy" voice is a good first choice, but see many more Piper voices [here](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US).
      * As time passes, as voice synthesizers become more powerful and realistic, users may want to replace the Piper voice synthesizer.

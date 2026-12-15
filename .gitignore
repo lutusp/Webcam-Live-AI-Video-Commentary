@@ -1,6 +1,9 @@
 webcam_frame.jpg
 *.code-workspace
+*.bak
 .venv/
 piper_voices/*
 !piper_voices/.gitkeep
 __pycache__/*
+*.zip
+testing.*
