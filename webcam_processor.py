@@ -116,7 +116,7 @@ def process_image(server_url, model_id, system_prompt, query, full_path):
 def main():
     host = "localhost"
     found = False
-    # test for live ports : ollama (11434) and llama-server (9931)
+    # test for live ports : ollama (11434) or llama-server (9931)
     for port in [11434, 9931]:
         if test_port_open(host, port):
             found = True
