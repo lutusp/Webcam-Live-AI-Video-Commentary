@@ -44,3 +44,54 @@
      * As time passes, as voice synthesizers become more powerful and realistic, users may want to replace the Piper voice synthesizer.
      * Depending on what the user enters for a system prompt and query string (located at the top of the Python program's main function), this program can produce startling, and often entertaining, results.
      
+## Conversational Version (mostly coded by DSH)
+
+A separate conversational version is available that maintains continuous dialogue with the LLM over multiple video frames, rather than processing each frame independently.
+
+### Key Differences
+- **Original**: Stateless, each frame processed independently
+- **Conversational**: Stateful, maintains conversation history and context
+
+### Installation and Running
+
+**Linux:**
+```bash
+bash install_run_conversational.sh
+```
+
+**Windows 11:**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install_run_conversational_win.ps1
+```
+
+Both installers:
+1. Create/activate the Python virtual environment
+2. Install dependencies
+3. Download the Piper voice (if needed)
+4. Launch `webcam_processor_conversational.py`
+
+### Configuration
+
+Edit `webcam_processor_conversational.py` to adjust:
+- `max_context_tokens`: Context window size (default: 8000)
+- `system_prompt`: Conversation style
+- `query`: What to ask about each frame
+
+### Documentation
+
+See `CONVERSATIONAL_README.md` for complete documentation, including:
+- Feature details
+- Context management strategies
+- Performance considerations
+- Troubleshooting guide
+
+### Comparison
+
+| Feature | Original | Conversational |
+|---------|----------|----------------|
+| Memory | None | Full history (managed) |
+| Context | Single frame | Multiple frames + text |
+| Speed | Fast | Slower (growing context) |
+| Use case | Snapshots | Continuous dialogue |
+
+Use the original for quick frame-by-frame analysis, or the conversational version for ongoing dialogue that builds context over time.
